@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Header from '@/src/components/Header/Header';
+import { WorksLayoutGroup } from '@/src/components/WorksMotion/WorksMotion';
 
 export const metadata: Metadata = {
   title: 'Works | Interior Design',
@@ -11,7 +12,7 @@ function WorksLayout({children}: React.PropsWithChildren) {
     <>
       <Header />
       <main>
-        {children}
+        <WorksLayoutGroup>{children}</WorksLayoutGroup>
       </main>
     </>
   )
