@@ -6,6 +6,7 @@ import Header from '@/src/components/Header/Header';
 import pagesData from "@/src/data.json";
 import { CONSTANTS } from '@/src/constants';
 import { PageContent } from "@/src/types/index";
+import { PageLoadReveal, RevealItem } from '@/src/components/Reveal/Reveal';
 
 function Page() {
   const pageContent = pagesData['contact'] as PageContent;
@@ -14,8 +15,8 @@ function Page() {
     <>
       <Header />
       <main className='relative min-h-screen flex flex-col justify-center m-0 bg-cover bg-center bg-no-repeat darken-bg' style={{backgroundImage: `url(${BASE_URL}${pageContent.bgImage})`}}>
-        <div className='container mt-20 flex max-lg:flex-col gap-20 relative z-2'>
-          <div className='flex-1'>
+        <PageLoadReveal className='container mt-20 flex max-lg:flex-col gap-20 relative z-2'>
+          <RevealItem className='flex-1'>
             <h1 className='text-5xl uppercase mb-6  max-lg:text-center'>{pageContent.title}</h1>
             <div className='flex gap-8 max-lg:justify-center max-md:flex-col max-md:items-center'>
               <div className='flex flex-col gap-2'>
@@ -27,8 +28,8 @@ function Page() {
                 <Link href={`mailto:${pageContent.phone}`}>{pageContent.email}</Link>
               </div>
             </div>
-          </div>
-          <div className='flex-1'>
+          </RevealItem>
+          <RevealItem className='flex-1'>
             <Form action="#" className='flex flex-col items-start gap-8 contact-page__form'>
               <div className="uppercase relative w-full leading-none">
                 <input type="text" name="name" placeholder=" " className="border-b-1 border-accent w-full focus:outline-0" />
@@ -50,8 +51,8 @@ function Page() {
               </div>
               <button type="submit" className="uppercase text-accent max-lg:mx-auto accent-circle">send form</button>
             </Form>
-          </div>
-        </div>
+          </RevealItem>
+        </PageLoadReveal>
         <div className="absolute bottom-0 right-0 left-0">
           <Footer />
         </div>

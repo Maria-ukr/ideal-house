@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import pagesData from "@/src/data.json";
 import { CONSTANTS } from '@/src/constants';
 import { ProjectItem } from "@/src/types/index";
+import { PageLoadReveal, RevealItem, ScrollReveal } from "@/src/components/Reveal/Reveal";
 
 export const dynamicParams = false;
 
@@ -29,13 +30,13 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
   return (
     <main className="pb-20 flex flex-col gap-20 md:gap-40 w-full min-h-full">
       <section className="flex flex-1 min-h-screen w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat darken-bg" style={{backgroundImage: `url(${BASE_URL}${project.heroImage})`}}>
-        <div className="container w-full md:w-3/4 lg:w-1/2 z-2">
-          <h1 className='mb-8 uppercase text-6xl max-md:text-4xl tracking-tight text-center'>{project.title}</h1>
-          <p className='text-sm leading-4 text-center in-brackets'>{project.subtitle}</p>
-        </div>
+        <PageLoadReveal className="container w-full md:w-3/4 lg:w-1/2 z-2 flex flex-col items-center">
+          <RevealItem className="mb-8"><h1 className='uppercase text-6xl max-md:text-4xl tracking-tight text-center'>{project.title}</h1></RevealItem>
+          <RevealItem><p className='text-sm leading-4 text-center in-brackets'>{project.subtitle}</p></RevealItem>
+        </PageLoadReveal>
       </section>
       <section className="container">
-        <p className='max-w-lg mx-auto in-brackets'>{project.introDescription}</p>
+        <ScrollReveal><p className='max-w-lg mx-auto in-brackets'>{project.introDescription}</p></ScrollReveal>
       </section>
     </main>
   )
