@@ -262,3 +262,21 @@ body:has(button:hover) .custom-cursor__inner {
     border-radius: 50%;
   }
 }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: currentColor !important;
+  caret-color: currentColor;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+
+#chat-message:-webkit-autofill,
+#chat-message:-webkit-autofill:hover,
+#chat-message:-webkit-autofill:focus,
+#chat-message:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-foreground) !important;
+  caret-color: var(--color-foreground)!important;
+}

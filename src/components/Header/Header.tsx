@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from 'next/image';
 import { Fragment, useState } from 'react';
 import {motion, useScroll, useMotionValueEvent} from 'motion/react';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuPositioner } from '../ui/navigation-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '../ui/sheet';
 import pagesData from '@/src/data.json';
+import { CONSTANTS } from '@/src/constants';
 
 type NavigationPage = {
   link?: string;
@@ -64,12 +66,17 @@ const navLinks = [
     path: "/works",
   },
   {
+    title: "Blog",
+    path: "/blog",
+  },
+  {
     title: "Contact",
     path: "/contact",
   },
 ]
 
 const Header = () => {
+  const {BASE_URL} = CONSTANTS;
   const {scrollY} = useScroll();
 
   const [navOpen, setNavOpen] = useState(false);
@@ -95,7 +102,13 @@ const Header = () => {
       transition={{ duration: 0.35, ease: 'easeInOut' }} className="fixed top-0 left-0 z-90 w-full bg-foreground/90 backdrop-blur-md">
       <div className="container flex items-center justify-between mx-auto text-background">
         <Link href="/" className="mr-auto py-1 text-xl tracking-tight font-montaga">
-          IdealHouse
+        <Image 
+          src={`${BASE_URL}${pagesData.main["logo-light"]}`} 
+          alt="Logo" 
+          width="120"
+          height="100"
+          className="object-cover" 
+        />
         </Link>
         <nav className="flex items-center justify-between">
         <NavigationMenu className="hidden md:flex">

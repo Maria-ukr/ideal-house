@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion for React"
+  short_description: "Exit animations that actually play"
+  default_prompt: "$motion-animations My AnimatePresence exit animation never runs, fix it"

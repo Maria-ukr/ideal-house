@@ -11,6 +11,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import pagesData from '@/src/data.json';
 import { CONSTANTS } from '@/src/constants';
 import {ProjectAddress, WorksSection} from '@/src/types/index';
+import { WorksPopupItem, WorksPopupReveal, WorksSharedElement } from '@/src/components/WorksMotion/WorksMotion';
 
 setWorkerUrl(
   new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString()
@@ -63,19 +64,23 @@ function Page() {
                 closeButton={false}
                 className='w-40 flex-col rounded-[3px] text-[#111]'
               >
-                <Link href={`/works/${loc.slug}`} className='flex flex-col gap-1'>
-                  <Image 
-                    src={`${BASE_URL}${loc.cover}`} 
-                    alt={loc.title}
-                    width={100}
-                    height={100}
-                    className="block h-auto w-full" 
-                  />
-                  <strong className="m-0 text-xs px-2">#{loc.title}</strong>
-                  <p className="m-0 px-2 pb-1 text-xs leading-normal text-neutral-700">
-                    {loc.address.address}
-                  </p>
-                </Link>
+                <WorksPopupReveal>
+                  <Link href={`${BASE_URL}/works/${loc.slug}`} className='flex flex-col gap-1'>
+                    <WorksPopupItem>
+                      <WorksSharedElement id={`works-${loc.slug}-image`}>
+                        <Image src={`${BASE_URL}${loc.cover}`} alt={loc.title} width={100} height={100} className="block h-auto w-full" />
+                      </WorksSharedElement>
+                    </WorksPopupItem>
+                    <WorksPopupItem className="px-2">
+                      <WorksSharedElement id={`works-${loc.slug}-title`}>
+                        <strong className="m-0 text-xs">#{loc.title}</strong>
+                      </WorksSharedElement>
+                    </WorksPopupItem>
+                    <WorksPopupItem className="px-2 pb-1">
+                      <p className="m-0 text-xs leading-normal text-neutral-700">{loc.address.address}</p>
+                    </WorksPopupItem>
+                  </Link>
+                </WorksPopupReveal>
               </Popup>
             </>
           ))

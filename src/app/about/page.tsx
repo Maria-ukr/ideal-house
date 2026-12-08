@@ -10,6 +10,7 @@ import {PageContactContent} from '@/src/types/index';
 
 import pagesData from '@/src/data.json';
 import { CONSTANTS } from '@/src/constants';
+import { PageLoadReveal, RevealItem, ScrollReveal } from '@/src/components/Reveal/Reveal';
 
 const pageContent = pagesData["about"] as PageContactContent;
 
@@ -106,26 +107,25 @@ function Page() {
       <Header />
       <main className="flex flex-col w-full min-h-full m-0 relative">
         <section className="flex flex-1 min-h-dvh w-full flex-col items-center justify-center home-page__hero darken-bg" style={{backgroundImage:`url(${BASE_URL}${pageContent?.bgImage})`}}>
-          <div className="container flex flex-col items-center justify-center h-screen w-full md:w-3/4 lg:w-1/2 relative z-3">
-            <motion.h1 className='mb-4 uppercase text-7xl max-md:text-2xl max-md:leading-5 leading-7 tracking-tight text-center' 
-            animate={{opacity: 1, y: 0}}
-            initial={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-            >{pageContent?.title}</motion.h1>
-            <motion.p className='mt-auto leading-4 text-center in-brackets absolute bottom-8 left-auto right-auto'
-            animate={{opacity: 1, scale: 1}}
-            initial={{ opacity: 0, scale: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}>{pageContent?.subtitle}</motion.p>
-          </div>
+          <PageLoadReveal className="container flex flex-col items-center justify-center h-screen w-full md:w-3/4 lg:w-1/2 relative z-3">
+            <RevealItem className='mb-4'>
+              <h1 className='uppercase text-7xl max-md:text-2xl max-md:leading-5 leading-7 tracking-tight text-center'>{pageContent?.title}</h1>
+            </RevealItem>
+            <RevealItem className='mt-auto leading-4 text-center in-brackets absolute bottom-8 left-auto right-auto'>
+              <p>{pageContent?.subtitle}</p>
+            </RevealItem>
+          </PageLoadReveal>
         </section>
-        <section className='container py-30 bg-background text-foreground dark:bg-foreground dark:text-background flex flex-col gap-16'>
-          <p className='uppercase text-4xl max-md:text-2xl tracking-[0.38em] font-montaga'>About us</p>
-          <h2 className='mt-2 uppercase max-md:text-2xl max-md:leading-5 text-7xl tracking-wide leading-[1.4em]'>is the synthesis of emotions and functional</h2>
-          <div>
-            <p className='ml-auto max-w-1/ max-md:max-w-full -md:max-w-full in-brackets'>Creativity, innovation, functionality and a strife for perfection in every detail are at the core of our values. We aim at creating uncompromising quality which redefines what is possible and challenges the common and the everyday objects that surround us. Our research and development team is committed to constantly looking for new innovative ways to redefine the spaces that surround us and to design objects, furniture and architectural solutions that answer the demands of the present and the future. We always put the needs of our clients at the center in order to express their unique story in our designs and the exclusive modular furniture solutions that we manufacture for them.</p>
-          </div>
-          <div>
-            <p className='max-w-1/2 max-md:max-w-full in-brackets'>Every year our research and development team dedicates one month to traveling in order to seek new inspiration, materials, technologies and to prototype new products in order to evolve and to provide our clients with new cutting-edge solutions. In our work and product line we break the mold and create exciting innovative designs aimed at empowering individuals to live a higher and a more satisfying quality of life.</p>
+        <section className='py-30 bg-background text-foreground dark:bg-foreground dark:text-background flex flex-col gap-16'>
+          <div className='container'>
+            <ScrollReveal><p className='uppercase text-4xl max-md:text-2xl tracking-[0.38em] font-montaga'>About us</p></ScrollReveal>
+            <ScrollReveal delay={0.08}><h2 className='mt-2 uppercase max-md:text-2xl max-md:leading-5 text-7xl tracking-wide leading-[1.4em]'>is the synthesis of emotions and functional</h2></ScrollReveal>
+            <ScrollReveal delay={0.12}><div>
+              <p className='ml-auto max-w-1/ max-md:max-w-full -md:max-w-full in-brackets'>Creativity, innovation, functionality and a strife for perfection in every detail are at the core of our values. We aim at creating uncompromising quality which redefines what is possible and challenges the common and the everyday objects that surround us. Our research and development team is committed to constantly looking for new innovative ways to redefine the spaces that surround us and to design objects, furniture and architectural solutions that answer the demands of the present and the future. We always put the needs of our clients at the center in order to express their unique story in our designs and the exclusive modular furniture solutions that we manufacture for them.</p>
+            </div></ScrollReveal>
+            <ScrollReveal delay={0.16}><div>
+              <p className='max-w-1/2 max-md:max-w-full in-brackets'>Every year our research and development team dedicates one month to traveling in order to seek new inspiration, materials, technologies and to prototype new products in order to evolve and to provide our clients with new cutting-edge solutions. In our work and product line we break the mold and create exciting innovative designs aimed at empowering individuals to live a higher and a more satisfying quality of life.</p>
+            </div></ScrollReveal>
           </div>
         </section>
         <section ref={targetRef} className='relative h-[300vh]'>
@@ -178,31 +178,26 @@ function Page() {
             <p className='max-w-1/2 max-md:max-w-full mx-auto in-brackets'>{pageContent?.sloganDesc}</p>
             <div className='flex max-md:flex-col gap-16'>
               <p className='max-w-1/2 max-md:max-w-full mx-auto in-brackets'>{pageContent?.targetText}</p>
-              <Image 
-                src={`${BASE_URL}${pageContent?.targetImage}`} 
-                alt="image"
-                width={500}
-                height={500}
-                className="object-cover max-md:w-full h-auto"
-              />
+              <ScrollReveal className="flex-1">
+                <Image
+                  src={`${BASE_URL}${pageContent?.targetImage}`}
+                  alt="image"
+                  width={500}
+                  height={500}
+                  className="object-cover max-md:w-full h-auto"
+                />
+              </ScrollReveal>
             </div>
             <p className='max-w-1/2 max-md:max-w-full mx-auto in-brackets'>{pageContent?.targetSubtext}</p>
           </div>
         </section>
         <section className='min-h-screen flex flex-col bg-no-repeat bg-cover bg-center overflow-hidden darken-bg' style={{backgroundImage:`url(${BASE_URL}${pageContent?.footerBg})`}}>
           <div className="container flex-1 flex flex-col justify-center items-center h-full w-full md:w-5/6 lg:w-1/2 relative z-3">
-            <div className="flex flex-col items-center justify-center gap-12">
-              <motion.p className='leading-4 text-2xl uppercase text-center in-brackets'
-              animate={{opacity: 1, scale: 1}}
-              initial={{ opacity: 0, scale: 0 }}
-              transition={{ duration: 0.5, delay: 0.7 }}>{pageContent?.footerText}</motion.p>
-              <motion.h2 className='uppercase text-7xl max-md:text-2xl tracking-tight text-center' 
-              animate={{opacity: 1, y: 0}}
-              initial={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
-              >{pageContent?.footerTitle}</motion.h2>
-              <Link href={pageContent?.footerButtonLink} className='uppercase flex justify-center items-center text-accent accent-circle'>{pageContent?.footerButtonText}</Link>
-            </div>
+            <PageLoadReveal className="flex flex-col items-center justify-center gap-12">
+              <RevealItem><p className='leading-4 text-2xl uppercase text-center in-brackets'>{pageContent?.footerText}</p></RevealItem>
+              <RevealItem><h2 className='uppercase text-7xl max-md:text-2xl tracking-tight text-center'>{pageContent?.footerTitle}</h2></RevealItem>
+              <RevealItem><Link href={pageContent?.footerButtonLink} className='uppercase flex justify-center items-center text-accent accent-circle'>{pageContent?.footerButtonText}</Link></RevealItem>
+            </PageLoadReveal>
           </div>
         </section>
       <div className="absolute bottom-0 right-0 left-0">

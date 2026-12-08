@@ -6,6 +6,7 @@ import ProjectItem from '@/src/components/ProjectItem/ProjectItem';
 import pagesData from "@/src/data.json";
 import { CONSTANTS } from '@/src/constants';
 import { LoadPageContent } from "@/src/types/index";
+import { PageLoadReveal, RevealItem, ScrollReveal } from "@/src/components/Reveal/Reveal";
 
 type PageDataKey = keyof typeof pagesData;
 
@@ -34,16 +35,16 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
   return (
         <main className="pb-20 flex flex-col gap-20 md:gap-40 w-full min-h-full">
       <section className="flex flex-1 min-h-screen w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat darken-bg" style={{backgroundImage: `url(${BASE_URL}${pageContent.bgImage})`}}>
-        <div className="container w-full md:w-3/4 lg:w-1/2 z-2">
-          <h1 className='mb-8 uppercase text-6xl max-md:text-4xl tracking-tight text-center'>{pageContent.title}</h1>
-          <p className='text-sm leading-4 text-center in-brackets'>{pageContent.subtitle}</p>
-        </div>
+        <PageLoadReveal className="container w-full md:w-3/4 lg:w-1/2 z-2 flex flex-col items-center">
+          <RevealItem className="mb-8"><h1 className='uppercase text-6xl max-md:text-4xl tracking-tight text-center'>{pageContent.title}</h1></RevealItem>
+          <RevealItem><p className='text-sm leading-4 text-center in-brackets'>{pageContent.subtitle}</p></RevealItem>
+        </PageLoadReveal>
       </section>
       <section className="container">
-        <p className='max-w-lg mx-auto in-brackets'>{pageContent.serviceAbout}</p>
+        <ScrollReveal><p className='max-w-lg mx-auto in-brackets'>{pageContent.serviceAbout}</p></ScrollReveal>
       </section>
       <section className="flex max-md:flex-col justify-between gap-10">
-        <div className="max-h-[1000px] md:w-1/3 mt-10 aspect-4/5 overflow-hidden">
+        <ScrollReveal className="max-h-[1000px] md:w-1/3 mt-10 aspect-4/5 overflow-hidden">
           <Image 
             src={`${BASE_URL}${pageContent.serviceDescriptions.leftImg}`} 
             width="498"
@@ -51,9 +52,9 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
             alt=""
             className="size-full object-center object-cover"
           />
-        </div>
+        </ScrollReveal>
         <div className="container w-full md:w-2/3 mr-4">
-          <div className="aspect-4/5 overflow-hidden max-w-[600px] ml-auto mb-32 mr-40">
+          <ScrollReveal className="aspect-4/5 overflow-hidden max-w-[600px] ml-auto mb-32 mr-40">
             <Image 
               src={`${BASE_URL}${pageContent?.serviceDescriptions.rightImg}`}
               width="500"
@@ -61,7 +62,7 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
               alt=""
               className="h-auto w-full object-center object-cover"
             />
-          </div>
+          </ScrollReveal>
           <div className="container max-w-[60rem]">
             {rows.length > 0 && (<div className="flex flex-col md:grid md:grid-cols-3 gap-8 border-t-2 border-accent pt-8">
               <p>{tabletTitle}</p>
@@ -83,8 +84,8 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
         </div>
       </section>
       <section className="flex flex-col md:flex-row justify-start md:justify-end items-end gap-10 md:gap-20 ml-4">
-        <p className="max-w-full md:max-w-60 h-fit in-brackets">{pageContent.serviceTarget.desc}</p>
-        <div className=" md:w-2/3 aspect-10/6 overflow-hidden">
+        <ScrollReveal className="max-w-full md:max-w-60 h-fit in-brackets"><p>{pageContent.serviceTarget.desc}</p></ScrollReveal>
+        <ScrollReveal className="md:w-2/3 aspect-10/6 overflow-hidden">
           <Image 
             src={`${BASE_URL}${pageContent.serviceTarget.image}`} 
             width="498"
@@ -92,10 +93,10 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
             alt=""
             className="size-full object-center object-cover"
           />
-        </div>
+        </ScrollReveal>
       </section>
       <section>
-        <div className="w-full aspect-[16/9]">
+        <ScrollReveal className="w-full aspect-[16/9]">
           <Image 
             src={`${BASE_URL}${pageContent.serviceTarget.imageFull}`}
             width="498"
@@ -103,7 +104,7 @@ async function Page({params}: {params: Promise<{slug: string}>}) {
             alt=""
             className="size-full object-center object-cover"
           />
-        </div>
+        </ScrollReveal>
       </section>
       <section className='container flex max-md:flex-col justify-between gap-10'>
         <div className="max-w-160">

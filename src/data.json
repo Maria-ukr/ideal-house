@@ -1,4 +1,8 @@
 {
+  "main": {
+    "logo-light": "/images/logo-light.svg",
+    "logo-dark": "/images/logo-dark.svg"
+  },
   "home": {
     "title": "Discover how company brings contemporary refinement into every room of your home",
     "subtitle": "We see your entire home as an ecosystem where everything is connected and flows into each other in a harmony of perfect movements. Taking this approach, we create unique solutions through a wide variety of compositions, materials and take care to customize every detail to make your home as unique as you are.",
@@ -479,6 +483,14 @@
     "phone": "+1-111-111-1111",
     "email": "info@idealhouse.gmail.com",
     "bgImage": "/images/contact-bg.jpg"
+  },
+  "blog": {
+    "link": "/blog",
+    "title": "Blog",
+    "category": "Journal",
+    "subtitle": "Stories, ideas, and inspiration for considered contemporary living.",
+    "bgImage": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2400&q=85",
+    "slogan": "Ideas for living beautifully"
   },
   "works": {
     "link": "/works",
