@@ -116,15 +116,17 @@ function Page() {
             </RevealItem>
           </PageLoadReveal>
         </section>
-        <section className='container py-30 bg-background text-foreground dark:bg-foreground dark:text-background flex flex-col gap-16'>
-          <ScrollReveal><p className='uppercase text-4xl max-md:text-2xl tracking-[0.38em] font-montaga'>About us</p></ScrollReveal>
-          <ScrollReveal delay={0.08}><h2 className='mt-2 uppercase max-md:text-2xl max-md:leading-5 text-7xl tracking-wide leading-[1.4em]'>is the synthesis of emotions and functional</h2></ScrollReveal>
-          <ScrollReveal delay={0.12}><div>
-            <p className='ml-auto max-w-1/ max-md:max-w-full -md:max-w-full in-brackets'>Creativity, innovation, functionality and a strife for perfection in every detail are at the core of our values. We aim at creating uncompromising quality which redefines what is possible and challenges the common and the everyday objects that surround us. Our research and development team is committed to constantly looking for new innovative ways to redefine the spaces that surround us and to design objects, furniture and architectural solutions that answer the demands of the present and the future. We always put the needs of our clients at the center in order to express their unique story in our designs and the exclusive modular furniture solutions that we manufacture for them.</p>
-          </div></ScrollReveal>
-          <ScrollReveal delay={0.16}><div>
-            <p className='max-w-1/2 max-md:max-w-full in-brackets'>Every year our research and development team dedicates one month to traveling in order to seek new inspiration, materials, technologies and to prototype new products in order to evolve and to provide our clients with new cutting-edge solutions. In our work and product line we break the mold and create exciting innovative designs aimed at empowering individuals to live a higher and a more satisfying quality of life.</p>
-          </div></ScrollReveal>
+        <section className='py-30 bg-background text-foreground dark:bg-foreground dark:text-background flex flex-col gap-16'>
+          <div className='container'>
+            <ScrollReveal><p className='uppercase text-4xl max-md:text-2xl tracking-[0.38em] font-montaga'>About us</p></ScrollReveal>
+            <ScrollReveal delay={0.08}><h2 className='mt-2 uppercase max-md:text-2xl max-md:leading-5 text-7xl tracking-wide leading-[1.4em]'>is the synthesis of emotions and functional</h2></ScrollReveal>
+            <ScrollReveal delay={0.12}><div>
+              <p className='ml-auto max-w-1/ max-md:max-w-full -md:max-w-full in-brackets'>Creativity, innovation, functionality and a strife for perfection in every detail are at the core of our values. We aim at creating uncompromising quality which redefines what is possible and challenges the common and the everyday objects that surround us. Our research and development team is committed to constantly looking for new innovative ways to redefine the spaces that surround us and to design objects, furniture and architectural solutions that answer the demands of the present and the future. We always put the needs of our clients at the center in order to express their unique story in our designs and the exclusive modular furniture solutions that we manufacture for them.</p>
+            </div></ScrollReveal>
+            <ScrollReveal delay={0.16}><div>
+              <p className='max-w-1/2 max-md:max-w-full in-brackets'>Every year our research and development team dedicates one month to traveling in order to seek new inspiration, materials, technologies and to prototype new products in order to evolve and to provide our clients with new cutting-edge solutions. In our work and product line we break the mold and create exciting innovative designs aimed at empowering individuals to live a higher and a more satisfying quality of life.</p>
+            </div></ScrollReveal>
+          </div>
         </section>
         <section ref={targetRef} className='relative h-[300vh]'>
           <div className='sticky top-20 flex h-[80vh] overflow-hidden'>
