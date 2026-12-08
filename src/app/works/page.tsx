@@ -65,7 +65,7 @@ function Page() {
                 className='w-40 flex-col rounded-[3px] text-[#111]'
               >
                 <WorksPopupReveal>
-                  <Link href={`${BASE_URL}/works/${loc.slug}`} className='flex flex-col gap-1'>
+                  <Link href={`/works/${loc.slug}`} className="flex flex-col gap-1">
                     <WorksPopupItem>
                       <WorksSharedElement id={`works-${loc.slug}-image`}>
                         <Image src={`${BASE_URL}${loc.cover}`} alt={loc.title} width={100} height={100} className="block h-auto w-full" />
