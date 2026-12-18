@@ -105,9 +105,10 @@ const Header = () => {
         <Image 
           src={`${BASE_URL}${pagesData.main["logo-light"]}`} 
           alt="Logo" 
-          width="120"
-          height="100"
-          className="object-cover" 
+          width={120}
+          height={100}
+          loading="eager"
+          className="h-auto w-[120px] object-contain"
         />
         </Link>
         <nav className="flex items-center justify-between">

@@ -3,29 +3,32 @@ import Link from 'next/link';
 import Footer from '@/src/components/Footer/Footer';
 import Header from '@/src/components/Header/Header';
 
-import pagesData from "@/src/data.json";
-import { CONSTANTS } from '@/src/constants';
-import { PageContent } from "@/src/types/index";
+import { getCompany, getPageBySlug } from '@/src/lib/content';
 import { PageLoadReveal, RevealItem } from '@/src/components/Reveal/Reveal';
 
-function Page() {
-  const pageContent = pagesData['contact'] as PageContent;
-  const {BASE_URL} = CONSTANTS;
+async function Page() {
+  const page = await getPageBySlug('contact');
+  const company = await getCompany();
+  const content = page?.body as { bgImage?: string };
+  const cmsBackground = content.bgImage ?? page?.backgroundUrl;
+  const backgroundImage = cmsBackground
+    ? `url("${cmsBackground}"), url("/images/contact-bg.jpg")`
+    : 'url("/images/contact-bg.jpg")';
   return (
     <>
       <Header />
-      <main className='relative min-h-screen flex flex-col justify-center m-0 bg-cover bg-center bg-no-repeat darken-bg' style={{backgroundImage: `url(${BASE_URL}${pageContent.bgImage})`}}>
+      <main className='relative min-h-screen flex flex-col justify-center m-0 bg-cover bg-center bg-no-repeat darken-bg' style={{backgroundImage}}>
         <PageLoadReveal className='container mt-20 flex max-lg:flex-col gap-20 relative z-2'>
           <RevealItem className='flex-1'>
-            <h1 className='text-5xl uppercase mb-6  max-lg:text-center'>{pageContent.title}</h1>
+            <h1 className='text-5xl uppercase mb-6  max-lg:text-center'>{page?.title}</h1>
             <div className='flex gap-8 max-lg:justify-center max-md:flex-col max-md:items-center'>
               <div className='flex flex-col gap-2'>
-                <p>{pageContent.address}</p>
-                <p>{pageContent.office}</p>
+                <p>{company?.address_label}</p>
+                <p>{company?.address}</p>
               </div>
               <div className='flex flex-col gap-2'>
-                <Link href={`tel:${pageContent.phone}`}>{pageContent.phone}</Link>
-                <Link href={`mailto:${pageContent.phone}`}>{pageContent.email}</Link>
+                <Link href={`tel:${company?.phone}`}>{company?.phone}</Link>
+                <Link href={`mailto:${company?.email}`}>{company?.email}</Link>
               </div>
             </div>
           </RevealItem>

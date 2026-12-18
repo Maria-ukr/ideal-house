@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import React, {useState} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -45,9 +45,8 @@ function Page() {
         style={{width: '100%', height: '100vh'}}
         mapStyle="https://tiles.openfreemap.org/styles/liberty">
           {LOCATIONS.map((loc) => (
-            <>
+            <React.Fragment key={loc.slug}>
               <Marker
-                key={loc.title}
                 longitude={Number(loc.address.longitude)}
                 latitude={Number(loc.address.latitude)}
                 anchor="bottom"
@@ -82,7 +81,7 @@ function Page() {
                   </Link>
                 </WorksPopupReveal>
               </Popup>
-            </>
+            </React.Fragment>
           ))
         }
       </Map>

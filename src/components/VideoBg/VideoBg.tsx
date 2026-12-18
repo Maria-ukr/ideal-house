@@ -7,11 +7,10 @@ function VideoBg({videoSrc, classVideoBox, poster}: VideoBgProps) {
       muted
       loop
       playsInline
-      poster={poster}
+      poster={poster || undefined}
       className={`absolute inset-0 w-full h-full object-cover ${classVideoBox ?? ''}`} 
     >
-      <source
-        src={videoSrc} type="video/mp4" />
+      {videoSrc ? <source src={videoSrc} type="video/mp4" /> : null}
       Your browser does not support the video tag.
     </video>
   )

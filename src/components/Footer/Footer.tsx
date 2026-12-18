@@ -14,8 +14,9 @@ function Footer() {
           <Image 
             src={`${BASE_URL}${pagesData.main["logo-dark"]}`} 
             alt="Logo" 
-            width="120"
-            height="100"
+            width={120}
+            height={100}
+            className="h-auto w-[120px]"
           />
         </Link>
         <p className="uppercase font-heading">© {currentYear} Ideal House</p>

@@ -21,6 +21,7 @@ interface PageItem {
 }
 
 const EXCLUDED_KEYS = new Set(["home", "careers", "contact", "works", "about"]);
+const DEFAULT_SLIDE_IMAGE = "/images/home-bg.jpg";
 
 const pageList: PageItem[] = Object.entries(pagesData as Record<string, Partial<PageItem>>).filter(([key]) => (!EXCLUDED_KEYS.has(key))).map(([key, page]) => ({
   key,
@@ -85,7 +86,7 @@ function ServicesSlider() {
                 </p>
                 <div className="relative h-[75vh] w-[280px] sm:w-[350px] md:w-[420px] overflow-hidden shadow-2xl">
                   <img
-                    src={`${BASE_URL}${slide.bgImage}`}
+                    src={`${BASE_URL}${slide.bgImage?.trim() || DEFAULT_SLIDE_IMAGE}`}
                     alt={slide.title}
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105 opacity-70"
                   />

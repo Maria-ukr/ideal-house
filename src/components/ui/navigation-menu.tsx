@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { cn } from "@/src/lib/utils"
 import { CaretDownIcon } from "@phosphor-icons/react"
 
-function NavigationMenu<Value = any>({
+function NavigationMenu<Value = unknown>({
   align = "start",
   className,
   children,
